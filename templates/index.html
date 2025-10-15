@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGen Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.main.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h1>CodeGen</h1>
+                <button id="newProjectBtn" class="btn-primary">+ New Project</button>
+            </div>
+            <div class="projects-list" id="projectsList">
+                <div class="loading">Loading projects...</div>
+            </div>
+        </aside>
+        <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()">
+            <span id="toggleIcon">◀</span>
+        </button>
+
+        <main class="main-content">
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-content">
+                    <h2>Welcome to CodeGen Platform</h2>
+                    <p>Generate full-stack applications from natural language prompts</p>
+                    <button id="getStartedBtn" class="btn-large">Get Started</button>
+                </div>
+            </div>
+
+            <div class="workspace" id="workspace" style="display: none;">
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <button id="backBtn" class="btn-icon">← Back</button>
+                        <h2 id="projectName">Untitled Project</h2>
+                    </div>
+                    <div class="toolbar-right">
+                        <select id="llmProvider" class="provider-select">
+                            <option value="gemini">Gemini</option>
+                            <option value="bedrock">Amazon Bedrock</option>
+                        </select>
+                        <select id="llmModel" class="model-select">
+                            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+                            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+                        </select>
+                        <button id="downloadBtn" class="btn-secondary">Download ZIP</button>
+                        <button id="deleteProjectBtn" class="btn-danger">Delete</button>
+                    </div>
+                </div>
+
+                <div class="prompt-bar">
+                    <textarea id="promptInput" placeholder="Describe the application you want to build..." rows="3"></textarea>
+                    <button id="generateBtn" class="btn-generate">Generate</button>
+                    <button id="refineBtn" class="btn-refine" style="display: none;">Refine</button>
+                </div>
+
+                <div class="editor-container">
+                    <div class="file-tree-panel">
+                        <div class="panel-header">Files</div>
+                        <div id="fileTree" class="file-tree"></div>
+                    </div>
+
+                    <div class="editor-panel">
+                        <div class="editor-header">
+                            <span id="currentFile">No file selected</span>
+                        </div>
+                        <div id="editor"></div>
+                    </div>
+
+                    <div class="logs-panel">
+                        <div class="panel-header">
+                            Generation Logs
+                            <button id="clearLogsBtn" class="btn-icon-small">Clear</button>
+                        </div>
+                        <div id="logs" class="logs-content"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="newProjectModal" class="modal">
+        <div class="modal-content">
+            <h3>Create New Project</h3>
+            <input type="text" id="projectNameInput" placeholder="Project Name" />
+            <textarea id="projectDescInput" placeholder="Project Description (optional)" rows="3"></textarea>
+            <div class="modal-footer">
+                <button id="cancelModalBtn" class="btn-secondary">Cancel</button>
+                <button id="createProjectBtn" class="btn-primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
